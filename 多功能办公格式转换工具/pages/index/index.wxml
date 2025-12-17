@@ -1,0 +1,96 @@
+<view class="container">
+  <view class="header">
+    <image class="logo" src="/图标.png" mode="aspectFit"></image>
+    <text class="app-title">多功能办公格式转换工具</text>
+  </view>
+  
+  <view class="intro">
+    <text class="intro-text">支持多种办公文档格式转换，简单高效</text>
+  </view>
+  
+  <view class="features">
+    <view class="feature-card" bindtap="navigateToPdfToWord">
+      <view class="feature-icon">📄</view>
+      <view class="feature-info">
+        <text class="feature-title">PDF转Word</text>
+        <text class="feature-desc">快速将PDF文件转换为可编辑的Word文档</text>
+      </view>
+    </view>
+    
+    <view class="feature-card" bindtap="navigateToImageToWord">
+      <view class="feature-icon">🖼️</view>
+      <view class="feature-info">
+        <text class="feature-title">图片转Word</text>
+        <text class="feature-desc">从图片中提取文字，转换为可编辑的Word文档</text>
+      </view>
+    </view>
+    
+    <view class="feature-card" bindtap="navigateToPdfToExcel">
+      <view class="feature-icon">📊</view>
+      <view class="feature-info">
+        <text class="feature-title">PDF转Excel</text>
+        <text class="feature-desc">将PDF中的表格数据提取为Excel文件</text>
+      </view>
+    </view>
+    
+    <view class="feature-card" bindtap="navigateToImageToExcel">
+      <view class="feature-icon">🖼️</view>
+      <view class="feature-info">
+        <text class="feature-title">图片转Excel</text>
+        <text class="feature-desc">从图片中提取表格数据，转换为Excel文件</text>
+      </view>
+    </view>
+    
+    <view class="feature-card" bindtap="navigateToPdfToImage">
+      <view class="feature-icon">📄</view>
+      <view class="feature-info">
+        <text class="feature-title">PDF转图片</text>
+        <text class="feature-desc">将PDF文件的每一页转换为图片</text>
+      </view>
+    </view>
+    
+    <view class="feature-card" bindtap="navigateToImageToPdf">
+      <view class="feature-icon">🖼️</view>
+      <view class="feature-info">
+        <text class="feature-title">图片转PDF</text>
+        <text class="feature-desc">将多张图片合并为一个PDF文件</text>
+      </view>
+    </view>
+    
+    <view class="feature-card" bindtap="navigateToDocAnalysis">
+      <view class="feature-icon">🔍</view>
+      <view class="feature-info">
+        <text class="feature-title">文档解析(大模型版)</text>
+        <text class="feature-desc">使用大模型智能解析文档内容</text>
+      </view>
+    </view>
+    
+    <view class="feature-card" bindtap="navigateToElectronicDocAnalysis">
+      <view class="feature-icon">📑</view>
+      <view class="feature-info">
+        <text class="feature-title">电子文档解析</text>
+        <text class="feature-desc">专业解析各类电子文档内容</text>
+      </view>
+    </view>
+    
+    <view class="feature-card" bindtap="navigateToSmartDocAnalysis">
+      <view class="feature-icon">🧠</view>
+      <view class="feature-info">
+        <text class="feature-title">文档智能解析</text>
+        <text class="feature-desc">智能提取文档中的关键信息</text>
+      </view>
+    </view>
+    
+    <view class="feature-card" bindtap="navigateToSmartTableAnalysis">
+      <view class="feature-icon">📈</view>
+      <view class="feature-info">
+        <text class="feature-title">表格智能解析</text>
+        <text class="feature-desc">智能识别并提取表格数据</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="notice">
+    <text class="notice-text">提示：转换功能需要联网使用</text>
+  </view>
+</view>

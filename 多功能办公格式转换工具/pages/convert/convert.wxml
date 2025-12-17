@@ -1,0 +1,66 @@
+<view class="container">
+  <view class="conversion-card">
+    <view class="section">
+      <text class="section-title">1. 选择文件</text>
+      <button class="btn btn-primary" bindtap="chooseFile">
+        {{selectedFile ? '更换文件' : (conversionTypes[conversionType].inputType === 'pdf' ? '选择PDF文件' : '选择图片文件')}} 
+      </button>
+    </view>
+    
+    <view class="section" wx:if="{{selectedFile}}">
+      <text class="section-title">已选择文件</text>
+      <view class="file-info">
+        <view class="file-icon">{{conversionTypes[conversionType].inputType === 'pdf' ? '📄' : '🖼️'}}</view>
+        <view class="file-details">
+          <text class="file-name">{{selectedFile.name}}</text>
+          <text class="file-size">{{formatFileSize(selectedFile.size)}}</text>
+        </view>
+        <button class="btn-delete" bindtap="removeFile">删除</button>
+      </view>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">2. 开始{{conversionTypes[conversionType].inputType === 'image' ? '处理' : '转换'}}</text>
+      <button 
+        class="btn btn-primary" 
+        bindtap="startConversion" 
+        disabled="{{!selectedFile || isConverting}}"
+      >
+        {{isConverting ? (conversionTypes[conversionType].inputType === 'image' ? '处理中...' : '转换中...') : '立即开始'}}
+      </button>
+      <view class="loading" wx:if="{{isConverting}}">
+        <text class="loading-text">正在{{conversionTypes[conversionType].inputType === 'image' ? '处理' : '转换'}}，请稍候...</text>
+      </view>
+    </view>
+    
+    <view class="section" wx:if="{{conversionResult}}">
+      <text class="section-title">3. {{conversionTypes[conversionType].inputType === 'image' ? '处理' : '转换'}}结果</text>
+      <view class="result-info">
+        <text class="result-text">✅ {{conversionTypes[conversionType].inputType === 'image' ? '处理' : '转换'}}成功</text>
+        <text class="result-text">{{conversionTypes[conversionType].inputType === 'image' ? '处理' : '转换'}}耗时：{{conversionResult.duration}}秒</text>
+        <text class="result-text">{{conversionTypes[conversionType].inputType === 'image' ? '处理' : '转换'}}后文件大小：{{formatFileSize(conversionResult.fileSize)}}</text>
+      </view>
+      <button 
+        class="btn btn-secondary" 
+        bindtap="downloadFile"
+      >
+        {{conversionTypes[conversionType].outputType === 'json' ? '查看解析结果' : ('下载' + (conversionTypes[conversionType].outputType === 'docx' ? 'Word' : (conversionTypes[conversionType].outputType === 'xlsx' ? 'Excel' : (conversionTypes[conversionType].outputType === 'pdf' ? 'PDF' : '文件'))) + '文件')}} 
+      </button>
+    </view>
+    
+    <view class="section" wx:if="{{conversionError}}">
+      <text class="section-title">{{conversionTypes[conversionType].inputType === 'image' ? '处理' : '转换'}}失败</text>
+      <view class="result-info" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);">
+        <text class="result-text">❌ {{conversionTypes[conversionType].inputType === 'image' ? '处理' : '转换'}}失败</text>
+        <text class="result-text">{{conversionError}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="tips" style="background: rgba(255, 255, 255, 0.95); border-radius: 20rpx; padding: 24rpx; margin-top: 20rpx; box-shadow: 0 8rpx 32rpx rgba(31, 38, 135, 0.37); backdrop-filter: blur(10px);">
+    <text style="font-size: 28rpx; font-weight: 600; color: #333; margin-bottom: 16rpx; display: block;">使用提示：</text>
+    <text style="font-size: 24rpx; color: #666; line-height: 1.8; display: block;">• 支持{{conversionTypes[conversionType].inputType === 'pdf' ? 'PDF' : '图片'}}格式文件{{conversionTypes[conversionType].inputType === 'image' ? '处理' : '转换'}}</text>
+    <text style="font-size: 24rpx; color: #666; line-height: 1.8; display: block;">• {{conversionTypes[conversionType].inputType === 'image' ? '处理' : '转换'}}过程需要联网</text>
+    <text style="font-size: 24rpx; color: #666; line-height: 1.8; display: block;">• {{conversionTypes[conversionType].inputType === 'image' ? '处理' : '转换'}}结果将保存到本地</text>
+  </view>
+</view>
